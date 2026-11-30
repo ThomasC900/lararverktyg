@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Världsresan – folkmusik | Thomas Lärverktyg</title>
+<meta name="description" content="Se och lyssna på instrument från olika delar av världen. Träna på att koppla dem till musiktraditioner i ett quiz för årskurs 7.">
+<link rel="canonical" href="https://thomasc900.github.io/lararverktyg/varldsresan-folkmusik/">
+<link rel="icon" href="../favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/lararverktyg.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font-family: Arial, Helvetica, sans-serif; }
+  button { font: inherit; }
+  :focus-visible { outline: 3px solid var(--lv-blue-2); outline-offset: 3px; }
+  .lv-header :focus-visible { outline-color: var(--lv-gold); }
+  .quiz { overflow: hidden; }
+  .scoreboard { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1.6rem; padding: .9rem 1.3rem; background: #eaf0f4; border-bottom: 1px solid var(--lv-border); color: var(--lv-blue); }
+  .scoreboard strong { font-size: 1.2rem; }
+  .scoreboard .progress { margin-left: auto; font-weight: 700; }
+  .question { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1rem, 3vw, 2rem); padding: clamp(1rem, 3vw, 1.8rem); }
+  .instrument { margin: 0; }
+  .photo-frame { width: 100%; height: clamp(170px, 31vw, 298px); border: 1px solid var(--lv-border); border-radius: 12px; overflow: hidden; background: var(--lv-bg); display: grid; place-items: center; padding: .45rem; }
+  .photo-frame img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+  .photo-frame p { margin: 1rem; }
+  .instrument figcaption { margin: .6rem 0 .75rem; color: var(--lv-blue); font-size: 1.35rem; font-weight: 700; }
+  .audio-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+  .audio-controls button { min-height: 44px; }
+  .audio-status { margin: .45rem 0 0; color: var(--lv-text); font-size: .92rem; }
+  .audio-status:empty, .feedback:empty { display: none; }
+  h2 { color: var(--lv-blue); margin: 0 0 .55rem; font-size: clamp(1.35rem, 3vw, 1.7rem); }
+  .question p { line-height: 1.45; }
+  .prompt { margin: 0 0 1rem; color: #465563; }
+  .choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+  .choice { min-height: 54px; border: 2px solid var(--lv-border); border-radius: 10px; background: #fff; color: var(--lv-blue); padding: .65rem .8rem; text-align: left; font-weight: 700; cursor: pointer; }
+  .choice:not([aria-disabled="true"]):hover { border-color: var(--lv-blue-2); background: #f1f7fb; }
+  .choice[aria-disabled="true"] { cursor: default; }
+  .choice.correct { background: #e7f4eb; border-color: var(--lv-green); }
+  .choice.wrong { background: #fbecec; border-color: var(--lv-red); }
+  .feedback { margin: .85rem 0 0; border-radius: 9px; background: #edf3f6; padding: .7rem .85rem; }
+  .feedback strong { display: block; margin-bottom: .2rem; }
+  .feedback.correct { background: #e7f4eb; }
+  .feedback.wrong { background: #fbecec; }
+  .advance { margin-top: 1rem; }
+  .result { padding: 1.6rem; }
+  .result p { line-height: 1.5; }
+  .sources { margin-top: 1rem; padding: .8rem 1rem; line-height: 1.5; }
+  .sources summary { cursor: pointer; color: var(--lv-blue); font-weight: 700; }
+  .sources li { margin: .4rem 0; }
+  @media (max-width: 690px) {
+    .question { grid-template-columns: 1fr; }
+    .scoreboard { gap: .45rem 1rem; padding-inline: 1rem; }
+  }
+</style>
+<script async data-goatcounter="https://lararverktyg.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
+<script defer src="quiz.js"></script>
+</head>
+<body class="lv-page">
+<header class="lv-header">
+  <div class="lv-header-inner">
+    <a class="lv-back" href="../#musik">← Tillbaka till lärverktyg</a>
+    <div class="lv-title-block">
+      <h1 class="lv-title">Världsresan – folkmusik</h1>
+      <p class="lv-subtitle">Instrument och musiktraditioner · Årskurs 7</p>
+    </div>
+    <a class="lv-header-logo" href="../" aria-label="Thomas Lärverktyg – startsidan"><img src="../assets/lararverktyg-logo.svg" alt="Thomas Lärverktyg"></a>
+  </div>
+</header>
+<main class="lv-main lv-content-narrow">
+  <section class="lv-card quiz" aria-label="Instrumentquiz">
+    <div class="scoreboard" id="scoreboard">
+      <span>Antal rätt <strong id="correct-count">0</strong></span>
+      <span>Rätt i rad <strong id="streak-count">0</strong></span>
+      <span class="progress" id="progress"></span>
+    </div>
+    <div class="question" id="question">
+      <figure class="instrument">
+        <div class="photo-frame">
+          <img id="instrument-photo" alt="">
+          <p id="photo-error" hidden>Bilden kunde inte visas.</p>
+        </div>
+        <figcaption id="instrument-name"></figcaption>
+        <div class="audio-controls">
+          <button class="lv-btn-secondary" type="button" id="play">▶ Lyssna</button>
+          <button class="lv-btn-secondary" type="button" id="replay" hidden>Spela från början</button>
+        </div>
+        <p class="audio-status" id="audio-status" role="status"></p>
+        <audio id="audio" preload="none"></audio>
+      </figure>
+      <div>
+        <h2 id="question-title" tabindex="-1">Var i världen hör instrumentet hemma?</h2>
+        <p class="prompt" id="prompt">Titta på bilden. Lyssna gärna och välj den plats eller region vars musiktradition instrumentet förknippas med.</p>
+        <div class="choices" id="choices" role="group" aria-labelledby="question-title"></div>
+        <p class="feedback" id="feedback" role="status"></p>
+        <div class="advance"><button type="button" class="lv-btn-next" id="next" hidden>Nästa fråga</button></div>
+      </div>
+    </div>
+    <div class="result" id="result" hidden>
+      <h2 id="result-title" tabindex="-1">Rundan är klar!</h2>
+      <p id="result-score"></p>
+      <p id="result-streak"></p>
+      <button type="button" class="lv-btn-primary" id="restart">Spela igen</button>
+    </div>
+    <noscript><p>JavaScript behöver vara aktiverat för att spela quizet.</p></noscript>
+  </section>
+  <details class="lv-card sources">
+    <summary>Bild- och ljudkällor</summary>
+    <p>Bilderna har storleksanpassats. Ljudfilerna är bearbetade till korta MP3-exempel.</p>
+    <ul id="credits"></ul>
+  </details>
+</main>
+</body>
+</html>
