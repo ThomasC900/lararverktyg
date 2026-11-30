@@ -3,10 +3,16 @@
 const commons = filename => "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(filename);
 const instruments = [
   {
-    id: "didgeridoo", name: "Didgeridoo", place: "Norra Australien",
+    id: "didgeridoo", name: "Didgeridoo", place: "Australien",
     fact: "Didgeridoon har traditionellt spelats av flera av Australiens urfolk i norr. Med cirkulärandning kan spelaren hålla en låg ton igång länge.",
     picture: ["Didgeridoo.jpg", "Thomasgl", "Public domain"],
     recording: ["Didgeridoo_sound.ogg", "Cassa342", "CC BY-SA 4.0"],
+  },
+  {
+    id: "bilma", name: "Bilma (rytmpinnar)", place: "Australien",
+    fact: "Två träpinnar slås mot varandra för att hålla rytmen, ofta till sång och dans. Bilma är ett av namnen på rytmpinnarna i Australiens urfolks musiktraditioner.",
+    picture: ["Clapsticks.JPG", "Andrewa", "CC BY-SA 3.0"],
+    recording: ["https://freesound.org/people/Anton/sounds/6236/", "Anton", "CC BY 4.0"],
   },
   {
     id: "sitar", name: "Sitar", place: "Indiska subkontinenten",
@@ -27,6 +33,12 @@ const instruments = [
     recording: ["Darbuka.ogg", "Cassa342", "CC BY-SA 4.0"],
   },
   {
+    id: "oud", name: "Al-ud (oud, arabisk luta)", place: "Mellanöstern och Nordafrika",
+    fact: "Al-ud har en rundad resonanslåda och en kort hals utan band. Musikern knäpper på strängarna med ett plektrum.",
+    picture: ["Oud_instrumap.jpg", "Jo Dusepo", "CC BY-SA 4.0"],
+    recording: ["OUD.ogg", "Houssem bettaibi", "CC BY-SA 3.0"],
+  },
+  {
     id: "erhu", name: "Erhu", place: "Kina",
     fact: "Erhu är ett kinesiskt stråkinstrument med två strängar. Stråken löper mellan strängarna.",
     picture: ["Erhu_playing.jpg", "WANGYIFAN2024", "CC0 1.0"],
@@ -39,6 +51,12 @@ const instruments = [
     recording: ["和太鼓の音オーディオ.ogg", "和太鼓奏者 大橋亮介のレッスン (Ryosuke Ohashi)", "CC BY 3.0"],
   },
   {
+    id: "koto", name: "Koto (brädcittra)", place: "Japan",
+    fact: "Koto är en japansk brädcittra. Den vanligaste typen har 13 strängar som löper över flyttbara stall.",
+    picture: ["Koto_(sou)-overview.jpeg", "Suisui", "CC BY-SA 2.5"],
+    recording: ["Koto_performance.ogg", "Torsodog", "CC BY 3.0"],
+  },
+  {
     id: "kalimba", name: "Kalimba", place: "Afrika söder om Sahara",
     fact: "På en kalimba knäpper musikern på metalltungor med tummarna. Kalimban hör till en familj av tumpianon med flera traditioner i Afrika söder om Sahara.",
     picture: ["Kalimba.jpg", "Poipoi", "CC BY-SA 3.0"],
@@ -46,9 +64,15 @@ const instruments = [
   },
   {
     id: "kora", name: "Kora", place: "Västafrika",
-    fact: "Koran är ett västafrikanskt stränginstrument med en resonanslåda av kalebass. Den används bland annat av grioter, musiker och berättare i mandétraditionen.",
-    picture: ["Kora,_tradicionalni_afrički_instrument.jpg", "IvanaMadzarevic", "CC BY-SA 4.0"],
+    fact: "Koran har vanligtvis 21 strängar och en resonanslåda av kalebass. Den används bland annat av grioter, musiker och berättare i den västafrikanska mandétraditionen.",
+    picture: ["Kora_(African_lute_instrument).jpg", "Steve Evans", "CC BY 2.0"],
     recording: ["https://freesound.org/people/dobroide/sounds/136576/", "dobroide", "CC BY 4.0"],
+  },
+  {
+    id: "djembe", name: "Djembe", place: "Västafrika",
+    fact: "Djembe är en bägarformad trumma från Västafrika. Den spelas med händerna, och olika slag mot trumskinnet ger olika klanger.",
+    picture: ["Djembe.jpg", "っ", "CC BY-SA 3.0"],
+    recording: ["Djembee2.ogg", "Dennis Ruigrok", "CC BY-SA 3.0"],
   },
   {
     id: "bandoneon", name: "Bandoneon", place: "Río de la Plata (Argentina och Uruguay)",
@@ -64,10 +88,29 @@ const instruments = [
     recording: ["Charango_-_cuerdas_al_aire.ogg", "Ferbr1", "Public domain"],
   },
   {
+    id: "siku", name: "Siku (andinsk panflöjt)", place: "Anderna (Sydamerika)",
+    fact: "En siku, även kallad zampoña, är en panflöjt från Anderna. Rören har olika längd och ger olika toner när musikern blåser över öppningarna.",
+    picture: ["Siku_(cutout).png", "Huhsunqu", "CC BY-SA 3.0"],
+    recording: ["https://freesound.org/people/CarlosCarty/sounds/463713/", "CarlosCarty", "CC BY 4.0"],
+  },
+  {
+    id: "surdo", name: "Surdo (bastrumma)", place: "Brasilien",
+    fact: "Surdon är en stor bastrumma som ger en stadig, djup puls i brasiliansk samba. Den spelas ofta med en klubba och den fria handen dämpar skinnet.",
+    picture: ["Surdo.JPG", "Alno", "CC BY-SA 3.0"],
+    recording: ["https://freesound.org/people/plotzki/sounds/36127/", "plotzki", "CC0 1.0"],
+  },
+  {
     id: "steelpan", name: "Steelpan (stålfat)", place: "Trinidad och Tobago (Karibien)",
     fact: "Steelpan utvecklades i Trinidad och Tobago. Spelaren slår med klubbor på de stämda fälten på stålytan för att spela olika toner.",
     picture: ["Steelpan.jpeg", "Aldric B.", "CC BY-SA 4.0"],
     recording: ["Bach_Sinfonia_12_for_steel_pan.webm", "Andy Clayton, Bach Sinfonia 12 for steel pan", "CC BY 3.0"],
+  },
+  {
+    id: "guitarron", name: "Guitarrón (akustisk basgitarr)", place: "Mexiko",
+    prompt: "Var i världen används instrumentet som bas i traditionell musik?",
+    fact: "Guitarrón är basen i en mexikansk mariachiorkester. I ljudklippet hör du den tillsammans med de andra instrumenten i ensemblen.",
+    picture: ["Mexican_Guitarron.jpg", "Kris Martis", "CC BY 2.0"],
+    recording: ["Wikimedian_of_the_Year_2021_-_Mariachi_performance.webm", "Mariachi Femenil Amazonas och Wikimedia México", "CC BY-SA 4.0"],
   },
 ];
 
@@ -137,7 +180,7 @@ function showQuestion(moveFocus) {
   photo.hidden = false;
   photoError.hidden = true;
   photo.alt = "Bild av instrumentet " + instrument.name;
-  photo.src = "media/" + instrument.id + ".webp";
+  photo.src = "media/" + instrument.id + ".webp" + (instrument.id === "kora" ? "?v=2" : "");
   instrumentName.textContent = instrument.name;
   byId("prompt").textContent = instrument.prompt || defaultPrompt;
   byId("progress").textContent = "Fråga " + (position + 1) + " av " + round.length;
