@@ -27,6 +27,11 @@ button { font-weight: 700; }
   color: var(--lv-blue);
   font-size: clamp(.72rem, 1.6vw, 1rem);
 }
+.ladder > .base-unit {
+  align-content: stretch;
+  grid-template-rows: repeat(3, 1fr);
+  background: #e6eff9;
+}
 .ladder b { align-self: center; line-height: 1.05; }
 .ladder span { font-weight: 700; font-size: 1.2em; }
 .ladder small { font-size: .9em; }
