@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skala – åk 7 | Thomas Lärverktyg</title>
+<meta name="description" content="Träna skala i årskurs 7 med 20 uppgifter om förminskning, förstoring, bildmått, verklighetsmått och enhetsomvandling.">
+<link rel="canonical" href="https://thomasc900.github.io/lararverktyg/skala-ak-7/">
+<link rel="icon" href="../favicon.png" type="image/png" sizes="96x96">
+<script data-goatcounter="https://lararverktyg.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --navy: #112b49;
+  --gold: #efbd54;
+  --ink: #182b3e;
+  --muted: #43586b;
+  --line: #c9d6e2;
+  --pale: #edf4fa;
+  --green: #165737;
+  --red: #99331e;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: #f3f6fa; color: var(--ink); font: 1rem/1.5 system-ui, sans-serif; }
+[hidden] { display: none !important; }
+header { background: var(--navy); color: white; border-bottom: 4px solid var(--gold); }
+header div, main { width: min(57rem, calc(100% - 2rem)); margin: auto; }
+header div { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; padding: .8rem 0; }
+header a { color: white; }
+header a:focus-visible { outline-color: var(--gold); }
+header .logo { display: block; width: min(12rem, 100%); background: white; border-radius: .55rem; padding: .35rem .65rem; }
+header img { display: block; width: 100%; height: auto; }
+main { padding: 1.6rem 0 3rem; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); line-height: 1.1; color: var(--navy); }
+h2 { font-size: 1.45rem; line-height: 1.25; }
+h3 { font-size: 1.12rem; }
+p + p { margin-top: .55rem; }
+button, input, textarea { font: inherit; }
+button {
+  background: white; color: var(--navy); border: 1px solid #879eb3;
+  border-radius: .55rem; min-height: 2.75rem; padding: .45rem .9rem; font-weight: 700; cursor: pointer;
+}
+button:hover { background: #e7f0f8; }
+button.primary { background: var(--navy); color: white; border-color: var(--navy); }
+button.primary:hover { background: #234667; }
+button[aria-pressed="true"], button[aria-current="true"] { background: #dceaf7; border-color: var(--navy); box-shadow: inset 0 -3px var(--gold); }
+:focus-visible { outline: 3px solid #176aab; outline-offset: 3px; }
+nav, .actions, .status { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+nav { margin: 1rem 0; }
+.panel { background: white; border: 1px solid var(--line); border-radius: 1rem; padding: clamp(1rem, 3vw, 1.65rem); }
+.panel > * + * { margin-top: 1rem; }
+.status { justify-content: space-between; font-size: .95rem; color: var(--muted); }
+.status p { margin: 0; }
+.levels { display: grid; grid-template-columns: repeat(2, 1fr); gap: .6rem; }
+.levels button { text-align: left; }
+.problem { background: var(--pale); border-left: 4px solid #5480a6; border-radius: .55rem; padding: 1rem; }
+#prompt { font-size: 1.13rem; }
+#figure { margin: .6rem 0 0; }
+canvas { display: block; width: min(100%, 32.5rem); height: auto; background: #fff; border: 1px solid var(--line); border-radius: .55rem; margin-bottom: .6rem; }
+form > * + * { margin-top: .85rem; }
+.rows { display: grid; gap: .6rem; }
+.row {
+  display: grid; grid-template-columns: 9rem minmax(0, 1fr);
+  border: 1px solid var(--line); border-radius: .65rem; overflow: hidden;
+}
+.row > .label { background: var(--pale); padding: .8rem; font-weight: 800; }
+.row .entry { padding: .55rem .8rem; }
+.row[data-state="right"] { border-color: #80ae91; }
+.row[data-state="right"] > .label { background: #e2f1e7; color: var(--green); }
+input {
+  width: 6rem; max-width: 100%; background: white; color: var(--ink); border: 1px solid #728da6;
+  padding: .38rem .45rem; min-height: 2.65rem; border-radius: .4rem; text-align: center;
+  font-weight: 750; font-variant-numeric: tabular-nums;
+}
+input.scale { width: 3.65rem; }
+input[aria-invalid="true"] { border: 2px solid var(--red); }
+input[readonly] { background: #f4f8fa; }
+#calculation { width: 100%; min-height: 3.2rem; resize: vertical; padding: .5rem; border: 1px solid #728da6; border-radius: .4rem; }
+.calculation label { display: block; font-weight: 750; }
+.calculation p { color: var(--muted); font-size: .92rem; margin-bottom: .35rem; }
+.measure { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem; font-weight: 700; }
+.feedback { color: var(--red); font-size: .92rem; margin-top: .35rem; }
+#conversion { background: #fff6de; border: 1px solid #ddbd77; padding: .85rem; border-radius: .65rem; }
+#conversion > * + * { margin-top: .55rem; }
+details summary { cursor: pointer; font-weight: 700; }
+#positions { margin-top: .65rem; }
+#positions > * + * { margin-top: .5rem; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #aeb9c4; padding: .3rem .6rem; text-align: center; background: white; }
+td { font-weight: 700; }
+#solution { border-left: 4px solid #42835a; background: #e8f4ec; padding: .75rem; border-radius: .4rem; color: var(--green); }
+#summary { min-height: 1.5rem; }
+.example { margin-top: .7rem; }
+.example td, .example th { text-align: left; }
+.example th { background: var(--pale); }
+@media (max-width: 38rem) { .levels { grid-template-columns: 1fr; } }
+@media (max-width: 26rem) { .row { grid-template-columns: 6.6rem minmax(0, 1fr); } .row > .label, .row .entry { padding-inline: .5rem; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <a href="../geometri/">Tillbaka till Geometri</a>
+    <a class="logo" href="../"><img src="../assets/lararverktyg-logo.svg" alt="Thomas Lärverktyg – startsidan"></a>
+  </div>
+</header>
+<main>
+<h1>Skala – åk 7</h1>
+<noscript><p>För att träna och rätta svar behöver du ladda ner HTML-filen och öppna den i Chrome med JavaScript aktiverat.</p></noscript>
+<nav aria-label="Välj sida">
+  <button type="button" id="guideTab" aria-controls="guide" aria-pressed="true">Genomgång</button>
+  <button type="button" id="practiceTab" aria-controls="practice" aria-pressed="false">Träna</button>
+</nav>
+<section id="guide" class="panel" aria-labelledby="guideTitle">
+  <h2 id="guideTitle">Förminskning och förstoring</h2>
+  <p>Skalan visar förhållandet <strong>bild : verklighet</strong>. Skala <strong>1 : 40</strong> betyder att 1 cm på bilden motsvarar 40 cm i verkligheten.</p>
+  <div>
+    <h3>Förminskning från bild till verklighet</h3>
+    <p>En pelare är 6 cm hög på bilden. Hur hög är den i verkligheten om den är ritad i skala 1 : 40?</p>
+    <table class="example">
+      <tbody>
+        <tr><th scope="row">Skala</th><td>1 : 40</td></tr>
+        <tr><th scope="row">Bild</th><td>6 cm</td></tr>
+        <tr><th scope="row">Verklighet</th><td>6 cm · 40 = 240 cm</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Om frågan ber om meter, byt enhet på slutet. Eftersom 100 cm = 1 m delar du 240 med 100 och får <strong>2,4 m</strong>.</p>
+  <div>
+    <h3>Förminskning från verklighet till bild</h3>
+    <p>En planka är 80 cm lång i verkligheten och ritad i skala 1 : 10. För att få bildmåttet delar du verklighetsmåttet med 10. Bilden blir <strong>8 cm</strong> lång, eftersom 80 cm ÷ 10 = 8 cm.</p>
+    <p>Om verklighetsmåttet ges i meter, omvandla först till centimeter. Sedan kan du dela med skalfaktorn.</p>
+  </div>
+  <div>
+    <h3>Förstoring i båda riktningarna</h3>
+    <p>Skala <strong>4 : 1</strong> betyder att 4 cm på bilden motsvarar 1 cm i verkligheten. Bilden är fyra gånger så lång.</p>
+    <table class="example">
+      <thead><tr><th scope="col">Du söker</th><th scope="col">Så räknar du i skala 4 : 1</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Bild</th><td>En insekt är 2 cm i verkligheten. Multiplicera så här. 2 cm · 4 = 8 cm på bilden.</td></tr>
+        <tr><th scope="row">Verklighet</th><td>En insekt är 8 cm på bilden. Dividera så här. 8 cm ÷ 4 = 2 cm i verkligheten.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button type="button" class="primary" id="start">Börja träna</button>
+</section>
+<section id="practice" class="panel" aria-labelledby="practiceTitle" hidden>
+  <h2 id="practiceTitle" tabindex="-1">Träna på skala</h2>
+  <div class="levels" role="group" aria-label="Välj nivå">
+    <button type="button" data-level="3">Alla 20 uppgifter</button>
+    <button type="button" data-level="0">1. Räkna</button>
+    <button type="button" data-level="1">2. Läs av och räkna</button>
+    <button type="button" data-level="2">3. Byt också enhet</button>
+  </div>
+  <div class="status">
+    <p id="progress"></p>
+    <p id="score"></p>
+  </div>
+  <div class="problem">
+    <h3 id="prompt" tabindex="-1"></h3>
+    <div id="figure" hidden>
+      <canvas id="diagram" role="img"></canvas>
+      <button type="button" id="ruler" aria-pressed="false" aria-controls="diagram">Visa linjal</button>
+    </div>
+  </div>
+  <form id="answer" novalidate>
+    <p id="answerInstructions"></p>
+    <div class="rows">
+      <div class="row" id="scaleRow" role="group" aria-labelledby="scaleLabel">
+        <div class="label" id="scaleLabel">Skala</div>
+        <div class="entry">
+          <div class="measure">
+            <input id="scaleImage" class="scale" inputmode="numeric" aria-label="Skala, bildens del" aria-describedby="scaleFeedback" autocomplete="off">
+            <span>:</span>
+            <input id="scaleReal" class="scale" inputmode="numeric" aria-label="Skala, verklighetens del" aria-describedby="scaleFeedback" autocomplete="off">
+          </div>
+          <p class="feedback" id="scaleFeedback" hidden></p>
+        </div>
+      </div>
+      <div class="row" id="imageRow">
+        <label class="label" for="imageLength">Bild</label>
+        <div class="entry">
+          <div class="measure">
+            <input id="imageLength" inputmode="decimal" aria-describedby="imageFeedback" autocomplete="off"><span>cm</span>
+          </div>
+          <p class="feedback" id="imageFeedback" hidden></p>
+        </div>
+      </div>
+      <div class="row" id="realRow">
+        <label class="label" for="realLength">Verklighet</label>
+        <div class="entry">
+          <div class="measure">
+            <input id="realLength" inputmode="decimal" aria-describedby="realFeedback" autocomplete="off"><span>cm</span>
+          </div>
+          <p class="feedback" id="realFeedback" hidden></p>
+        </div>
+      </div>
+    </div>
+    <div class="calculation">
+      <label for="calculation">Din beräkning <span>(frivillig)</span></label>
+      <p id="calculationHelp">Här kan du visa hur du räknade. Verktyget rättar svarsrutorna.</p>
+      <textarea id="calculation" rows="2" aria-describedby="calculationHelp" placeholder="Till exempel 3 · 20 = 60"></textarea>
+    </div>
+    <section id="conversion" aria-labelledby="conversionTitle" hidden>
+      <h3 id="conversionTitle"><label for="meters">Omvandla till meter</label></h3>
+      <div class="measure">
+        <span id="centimeters"></span><span>=</span>
+        <input id="meters" inputmode="decimal" aria-describedby="meterFeedback" autocomplete="off"><span>m</span>
+      </div>
+      <p class="feedback" id="meterFeedback" hidden></p>
+      <details id="unitHelp">
+        <summary>Visa stöd för enhetsbytet</summary>
+        <div id="positions">
+          <p>100 cm = 1 m. Varje kolumn är värd tio gånger så mycket som kolumnen till höger.</p>
+          <table aria-label="Verklighetsmåttet i positionssystemet">
+            <thead><tr><th scope="col">m</th><th scope="col">dm</th><th scope="col">cm</th></tr></thead>
+            <tbody><tr id="digits"></tr></tbody>
+          </table>
+          <p>Skriv metrarna före kommatecknet, sedan tiondelar (dm) och hundradelar (cm).</p>
+        </div>
+      </details>
+    </section>
+    <div class="actions">
+      <button type="submit" class="primary" id="check">Kontrollera</button>
+      <button type="button" class="primary" id="next" hidden>Nästa uppgift</button>
+    </div>
+    <p id="summary" role="status" aria-atomic="true"></p>
+    <p id="solution" hidden></p>
+  </form>
+</section>
+</main>
+<script>
+"use strict";
+
+const byId = (id) => document.getElementById(id);
+const format = new Intl.NumberFormat("sv-SE", { maximumFractionDigits: 3 });
+const number = (value) => format.format(value);
+const figures = {
+  screw: { question: "Hur lång är skruven i verkligheten?", name: "Skruv" },
+  board: { question: "Hur lång är plankan i verkligheten?", name: "Planka" },
+  bridge: { question: "Hur lång är bron i verkligheten?", name: "Bro" },
+  pole: { question: "Hur hög är pelaren i verkligheten?", name: "Pelare", vertical: true },
+  tower: { question: "Hur högt är tornet i verkligheten?", name: "Torn", vertical: true }
+};
+
+const realityTasks = [
+  { text: "En planka är 8 cm lång på bilden.", question: "Hur lång är plankan i verkligheten?", length: 8, scale: [1, 10] },
+  { text: "En knapp är 6 cm bred på bilden.", question: "Hur bred är knappen i verkligheten?", length: 6, scale: [4, 1] },
+  { text: "En insekt är 9 cm lång på bilden.", question: "Hur lång är insekten i verkligheten?", length: 9, scale: [5, 1] },
+  { figure: "board", length: 4, scale: [1, 3] },
+  { figure: "bridge", length: 7, scale: [1, 30] },
+  { figure: "pole", length: 3.5, scale: [1, 20] },
+  { figure: "screw", length: 5.5, scale: [5, 1] },
+  { figure: "pole", length: 6, scale: [1, 40], convert: true },
+  { figure: "bridge", length: 7.5, scale: [1, 60], convert: true },
+  { text: "En segelbåt är 5,5 cm lång på ritningen.", question: "Hur lång är segelbåten i verkligheten?", length: 5.5, scale: [1, 150], convert: true }
+];
+
+const imageTasks = [
+  { object: "En hylla är", dimension: "bred", question: "Hur bred är hyllan på bilden?", real: 60, scale: [1, 10] },
+  { object: "En nyckel är", dimension: "lång", question: "Hur lång är nyckeln på bilden?", real: 4.5, scale: [3, 1] },
+  { object: "Ett bord är", dimension: "långt", question: "Hur långt är bordet på bilden?", real: 150, scale: [1, 25] },
+  { object: "Ett frö är", dimension: "långt", question: "Hur långt är fröet på bilden?", real: 0.5, scale: [8, 1] },
+  { object: "En bänk är", dimension: "lång", question: "Hur lång är bänken på bilden?", real: 132, scale: [1, 24] },
+  { object: "Ett akvarium är", dimension: "brett", question: "Hur brett är akvariet på bilden?", real: 84, scale: [1, 14] },
+  { object: "En skalbagge är", dimension: "lång", question: "Hur lång är skalbaggen på bilden?", real: 2.5, scale: [5, 1] },
+  { object: "Ett staket är", dimension: "långt", question: "Hur långt är staketet på bilden?", real: 320, scale: [1, 40], givenInMeters: true },
+  { object: "En buss är", dimension: "lång", question: "Hur lång är bussen på bilden?", real: 900, scale: [1, 200], givenInMeters: true },
+  { object: "En scen är", dimension: "bred", question: "Hur bred är scenen på bilden?", real: 420, scale: [1, 60], givenInMeters: true }
+].map((task) => {
+  const given = task.givenInMeters ? number(task.real / 100) + " m" : number(task.real) + " cm";
+  return {
+    ...task,
+    findImage: true,
+    length: task.real * task.scale[0] / task.scale[1],
+    text: task.object + " " + given + " " + task.dimension + " i verkligheten."
+  };
+});
+
+const mixedTasks = realityTasks.flatMap((task, position) => [task, imageTasks[position]]);
+const levels = [
+  mixedTasks.filter((task) => !task.figure && !task.convert && !task.givenInMeters),
+  mixedTasks.filter((task) => task.figure && !task.convert),
+  mixedTasks.filter((task) => task.convert || task.givenInMeters),
+  mixedTasks
+];
+
+const form = byId("answer");
+const fields = [byId("scaleImage"), byId("scaleReal"), byId("imageLength"), byId("realLength"), byId("meters")];
+const levelButtons = [...document.querySelectorAll("[data-level]")];
+let level = 3;
+let index = 0;
+let solved = 0;
+let streak = 0;
+let missed = false;
+let complete = false;
+let rulerVisible = false;
+
+function exercise() {
+  return levels[level][index];
+}
+
+function showPage(practice) {
+  byId("guide").hidden = practice;
+  byId("practice").hidden = !practice;
+  byId("guideTab").setAttribute("aria-pressed", String(!practice));
+  byId("practiceTab").setAttribute("aria-pressed", String(practice));
+}
+
+function showScore() {
+  byId("progress").textContent = "Uppgift " + (index + 1) + " av " + levels[level].length;
+  byId("score").textContent = "Lösta: " + solved + " · Rätt i rad: " + streak;
+}
+
+function readValue(field, unit = "") {
+  const value = field.value.trim().toLowerCase();
+  const amount = unit && value.endsWith(unit) ? value.slice(0, -unit.length).trim() : value;
+  const normalized = amount.replace(/\s+/g, "").replace(",", ".");
+  return /^\d+(?:\.\d+)?$/.test(normalized) ? Number(normalized) : NaN;
+}
+
+function feedback(row, message, rejected = []) {
+  const group = {
+    scale: fields.slice(0, 2),
+    image: [fields[2]],
+    real: [fields[3]],
+    meter: [fields[4]]
+  }[row];
+  for (const field of group) {
+    field.setAttribute("aria-invalid", String(rejected.includes(field)));
+  }
+  const note = byId(row + "Feedback");
+  note.textContent = message;
+  note.hidden = !message;
+  const container = byId(row + "Row");
+  if (container) container.dataset.state = message ? "retry" : "right";
+}
+
+function render() {
+  missed = false;
+  complete = false;
+  rulerVisible = false;
+  form.reset();
+  byId("calculation").readOnly = false;
+  for (const field of fields) {
+    field.readOnly = false;
+    field.removeAttribute("aria-invalid");
+  }
+  for (const row of ["scale", "image", "real"]) delete byId(row + "Row").dataset.state;
+  for (const note of document.querySelectorAll(".feedback")) {
+    note.hidden = true;
+    note.textContent = "";
+  }
+  byId("conversion").hidden = true;
+  byId("unitHelp").open = false;
+  byId("summary").textContent = "";
+  byId("solution").hidden = true;
+  byId("check").hidden = false;
+  byId("check").textContent = "Kontrollera";
+  byId("next").hidden = true;
+  byId("ruler").setAttribute("aria-pressed", "false");
+  byId("ruler").textContent = "Visa linjal";
+
+  const task = exercise();
+  const figure = figures[task.figure];
+  const unit = task.convert ? "meter" : "centimeter";
+  byId("answerInstructions").textContent = task.findImage
+    ? (task.givenInMeters
+      ? "Fyll i skalan. Omvandla verklighetsmåttet till centimeter och fyll i Verklighet. Räkna sedan ut Bild."
+      : "Fyll i Skala och Verklighet. Räkna sedan ut Bild.")
+    : "Fyll i Skala och Bild. Räkna sedan ut Verklighet i centimeter.";
+  const first = [task.text, "Skala " + task.scale.join(" : ") + "."].filter(Boolean).join(" ");
+  byId("prompt").textContent = first + " " + (figure?.question ?? task.question) + " Svara i " + unit + ".";
+  byId("figure").hidden = !figure;
+  if (figure) drawDiagram();
+  for (const button of levelButtons) {
+    button.setAttribute("aria-current", String(Number(button.dataset.level) === level));
+  }
+  showScore();
+}
+
+function drawDiagram() {
+  const task = exercise();
+  const figure = figures[task.figure];
+  const canvas = byId("diagram");
+  const width = 520;
+  const height = figure.vertical ? 300 : 142;
+  const density = Math.max(2, window.devicePixelRatio || 1);
+  canvas.width = width * density;
+  canvas.height = height * density;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(density, density);
+  const step = figure.vertical ? 30 : 48;
+  const distance = task.length * step;
+  const max = Math.min(8, Math.floor(task.length) + 1);
+  const originX = figure.vertical ? 238 : 47;
+  const originY = figure.vertical ? 265 : 67;
+  const endX = figure.vertical ? originX : originX + distance;
+  const endY = figure.vertical ? originY - distance : originY;
+
+  ctx.fillStyle = "#f3f7fb";
+  ctx.fillRect(0, 0, width, height);
+
+  if (figure.vertical) {
+    const top = endY;
+    ctx.fillStyle = task.figure === "pole" ? "#9ab0c1" : "#b08569";
+    ctx.fillRect(originX - 29, top, 58, distance);
+    ctx.fillStyle = task.figure === "pole" ? "#d9e3eb" : "#ead2b7";
+    ctx.fillRect(originX - 21, top, 37, distance);
+    ctx.fillStyle = "#52677b";
+    ctx.fillRect(originX - 37, top, 74, 8);
+    ctx.fillRect(originX - 37, originY - 8, 74, 8);
+    if (task.figure === "tower") {
+      for (let y = top + 20; y < originY - 16; y += 22) ctx.fillRect(originX - 5, y, 10, 11);
+    }
+  } else if (task.figure === "screw") {
+    ctx.fillStyle = "#52677b";
+    ctx.fillRect(originX, originY - 38, 17, 38);
+    ctx.fillRect(originX + 17, originY - 28, distance - 33, 18);
+    ctx.beginPath();
+    ctx.moveTo(endX - 16, originY - 28);
+    ctx.lineTo(endX, originY - 19);
+    ctx.lineTo(endX - 16, originY - 10);
+    ctx.fill();
+    ctx.strokeStyle = "#c9d6e2";
+    ctx.lineWidth = 2;
+    for (let x = originX + 20; x < endX - 23; x += 11) {
+      ctx.beginPath();
+      ctx.moveTo(x, originY - 12);
+      ctx.lineTo(x + 5, originY - 26);
+      ctx.stroke();
+    }
+  } else {
+    ctx.fillStyle = task.figure === "board" ? "#bc8d57" : "#718a9f";
+    ctx.fillRect(originX, originY - 32, distance, 32);
+    ctx.fillStyle = task.figure === "board" ? "#e5ba84" : "#ccdce8";
+    ctx.fillRect(originX, originY - 28, distance, 8);
+    if (task.figure === "bridge") {
+      for (let x = originX + 9; x < endX - 8; x += 16) ctx.fillRect(x, originY - 15, 7, 11);
+    }
+  }
+
+  if (rulerVisible) {
+    const rulerX = figure.vertical ? 303 : originX;
+    const rulerY = figure.vertical ? originY : 88;
+    ctx.fillStyle = "#fff1c8";
+    if (figure.vertical) ctx.fillRect(rulerX, rulerY - step * max - 10, 66, step * max + 22);
+    else ctx.fillRect(rulerX - 13, rulerY, step * max + 44, 44);
+    ctx.strokeStyle = "#153551";
+    ctx.fillStyle = "#153551";
+    ctx.lineWidth = 1.5;
+    ctx.font = "700 18px system-ui, sans-serif";
+    ctx.textAlign = figure.vertical ? "left" : "center";
+    ctx.textBaseline = "middle";
+    for (let tick = 0; tick <= max * 2; tick += 1) {
+      const whole = tick % 2 === 0;
+      const offset = tick * step / 2;
+      ctx.beginPath();
+      if (figure.vertical) {
+        ctx.moveTo(rulerX, rulerY - offset);
+        ctx.lineTo(rulerX + (whole ? 17 : 10), rulerY - offset);
+        if (whole) ctx.fillText(String(tick / 2), rulerX + 22, rulerY - offset);
+      } else {
+        ctx.moveTo(rulerX + offset, rulerY);
+        ctx.lineTo(rulerX + offset, rulerY + (whole ? 17 : 10));
+        if (whole) ctx.fillText(String(tick / 2), rulerX + offset, rulerY + 30);
+      }
+      ctx.stroke();
+    }
+    if (figure.vertical) ctx.fillText("cm", rulerX + 42, rulerY);
+    else ctx.fillText("cm", rulerX + step * max + 25, rulerY + 30);
+
+    ctx.beginPath();
+    ctx.strokeStyle = "#254d7a";
+    ctx.setLineDash([3, 3]);
+    if (figure.vertical) {
+      for (const y of [originY, endY]) {
+        ctx.moveTo(originX + 37, y);
+        ctx.lineTo(rulerX, y);
+      }
+    } else {
+      for (const x of [originX, endX]) {
+        ctx.moveTo(x, originY);
+        ctx.lineTo(x, rulerY);
+      }
+    }
+    ctx.stroke();
+  }
+  const description = rulerVisible
+    ? figure.name + ". Linjalens nolla ligger vid ena änden. Den andra änden ligger vid " + number(task.length) + " centimeter."
+    : figure.name + ". Välj Visa linjal för att läsa av måttet.";
+  canvas.setAttribute("aria-label", description);
+}
+
+function showConversion(cm) {
+  byId("centimeters").textContent = number(cm) + " cm";
+  const digits = [Math.floor(cm / 100), Math.floor(cm / 10) % 10, cm % 10];
+  byId("digits").replaceChildren(...digits.map((digit) => {
+    const cell = document.createElement("td");
+    cell.textContent = number(digit);
+    return cell;
+  }));
+  byId("conversion").hidden = false;
+  byId("check").textContent = "Kontrollera enhetsbytet";
+  byId("summary").textContent = "De tre rutorna är rätt. Omvandla nu till meter.";
+  fields.slice(0, 4).forEach((field) => { field.readOnly = true; });
+  fields[4].focus();
+}
+
+function finish(task) {
+  complete = true;
+  solved += 1;
+  if (!missed) streak += 1;
+  showScore();
+  fields.forEach((field) => { field.readOnly = true; });
+  byId("check").hidden = true;
+  byId("calculation").readOnly = true;
+  const cm = task.real ?? task.length * task.scale[1] / task.scale[0];
+  const conversion = task.convert ? " = " + number(cm / 100) + " m" : "";
+  const givenConversion = task.givenInMeters ? number(cm / 100) + " m = " + number(cm) + " cm. " : "";
+  const { multiply, factor } = calculationFor(task);
+  const known = task.findImage ? cm : task.length;
+  const result = task.findImage ? task.length : cm;
+  const operation = multiply ? " · " : " ÷ ";
+  byId("solution").textContent = givenConversion + number(known) + " cm" + operation + factor + " = " + number(result) + " cm" + conversion;
+  byId("solution").hidden = false;
+  const last = index === levels[level].length - 1;
+  byId("summary").textContent = last ? "Rätt! Du har löst alla uppgifter i omgången." : "Rätt!";
+  byId("next").textContent = last ? "Träna igen" : "Nästa uppgift";
+  byId("next").hidden = false;
+  byId("next").focus();
+}
+
+function mistake(field, message) {
+  missed = true;
+  streak = 0;
+  showScore();
+  byId("summary").textContent = message;
+  field.focus();
+}
+
+function calculationFor(task) {
+  const [imageParts, realParts] = task.scale;
+  const enlargement = imageParts > realParts;
+  return { multiply: enlargement === Boolean(task.findImage), factor: Math.max(imageParts, realParts) };
+}
+
+function checkAnswer() {
+  if (complete) return;
+  const task = exercise();
+  const cm = task.real ?? task.length * task.scale[1] / task.scale[0];
+
+  if (!byId("conversion").hidden) {
+    if (readValue(fields[4], "m") !== cm / 100) {
+      feedback("meter", "Använd sambandet 100 cm = 1 m.", [fields[4]]);
+      mistake(fields[4], "Försök igen med enhetsbytet.");
+      return;
+    }
+    feedback("meter", "");
+    finish(task);
+    return;
+  }
+
+  const scaleErrors = fields.slice(0, 2).filter((field, position) => readValue(field) !== task.scale[position]);
+  const imageError = readValue(fields[2], "cm") !== task.length;
+  const realError = readValue(fields[3], "cm") !== cm;
+  let imageHint = "Hitta bildmåttet i uppgiftens text.";
+  const { multiply, factor } = calculationFor(task);
+  const instruction = multiply ? "Multiplicera " : "Dela ";
+  let realHint = instruction + "bildmåttet med " + factor + ". Skriv resultatet i centimeter.";
+  if (task.findImage) {
+    imageHint = instruction + "verklighetsmåttet i centimeter med " + factor + ".";
+    realHint = task.givenInMeters
+      ? "Omvandla verklighetsmåttet först. 1 m = 100 cm."
+      : "Hitta verklighetsmåttet i uppgiftens text.";
+  } else if (task.figure) {
+    imageHint = "Läs av var föremålets andra ände möter linjalen.";
+  }
+
+  feedback("scale", scaleErrors.length ? "Skriv skalans två tal, ett i varje fält." : "", scaleErrors);
+  feedback("image", imageError ? imageHint : "", imageError ? [fields[2]] : []);
+  feedback("real", realError ? realHint : "", realError ? [fields[3]] : []);
+
+  const checks = task.findImage ? [[realError, fields[3]], [imageError, fields[2]]] : [[imageError, fields[2]], [realError, fields[3]]];
+  const firstError = scaleErrors[0] ?? checks.find(([failed]) => failed)?.[1];
+  if (firstError) {
+    mistake(firstError, "Se återkopplingen vid rutorna och försök igen.");
+    return;
+  }
+
+  if (task.convert) showConversion(cm);
+  else finish(task);
+}
+
+// Handle the button directly, while also supporting keyboard form submission.
+function handleCheck(event) {
+  event.preventDefault();
+  checkAnswer();
+}
+byId("check").addEventListener("click", handleCheck);
+form.addEventListener("submit", handleCheck);
+
+const startPractice = () => {
+  showPage(true);
+  byId("practiceTitle").focus();
+};
+byId("guideTab").addEventListener("click", () => showPage(false));
+byId("practiceTab").addEventListener("click", startPractice);
+byId("start").addEventListener("click", startPractice);
+byId("ruler").addEventListener("click", () => {
+  rulerVisible = !rulerVisible;
+  byId("ruler").setAttribute("aria-pressed", String(rulerVisible));
+  byId("ruler").textContent = rulerVisible ? "Dölj linjal" : "Visa linjal";
+  drawDiagram();
+});
+
+function selectLevel(nextLevel) {
+  level = nextLevel;
+  index = 0;
+  solved = 0;
+  streak = 0;
+  render();
+  byId("prompt").focus();
+}
+for (const button of levelButtons) {
+  button.addEventListener("click", () => {
+    if (Number(button.dataset.level) !== level) selectLevel(Number(button.dataset.level));
+  });
+}
+byId("next").addEventListener("click", () => {
+  if (index + 1 === levels[level].length) {
+    selectLevel(level);
+    return;
+  }
+  index += 1;
+  render();
+  byId("prompt").focus();
+});
+render();
+</script>
+</body>
+</html>
