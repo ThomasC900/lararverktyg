@@ -28,21 +28,26 @@ function render(data, source) {
   currentSource = source;
   const today = swedishDate();
   const sameWeek = currentMonday(data.days[0].date) === currentMonday(today);
+  const tomorrow = new Date(today + 'T12:00:00Z');
+  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
+  const sunday = new Date(today + 'T12:00:00Z').getUTCDay() === 0;
+  const nextWeekPreview = sunday && data.days[0].date === tomorrow.toISOString().slice(0, 10);
   const todaysMeal = data.days.find(d => d.date === today);
   const weekend = [0,6].includes(new Date(today + 'T12:00:00Z').getUTCDay());
   $('date-today').textContent = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Stockholm',weekday:'long',day:'numeric',month:'long'}).format(new Date());
   $('weekline').textContent = `VECKA ${data.week} • ${data.period}`;
   $('today-card').innerHTML = todaysMeal
     ? `<h2>Dagens lunch</h2><div class="today-meals">${mealMarkup(todaysMeal)}</div>`
+    : nextWeekPreview ? '<h2>Kommande veckas matsedel</h2><p>Ingen skollunch serveras i dag. Här nedanför ser du nästa veckas meny.</p>'
     : weekend ? '<h2>Trevlig helg!</h2><p>Ingen skollunch serveras i dag. Här nedanför ser du den senast hämtade veckomenyn.</p>'
     : '<h2>Dagens meny saknas</h2><p>Vi har ännu ingen matsedel för i dag. Den senast hämtade veckomenyn visas nedanför.</p>';
   const notice = [];
-  if (!sameWeek) notice.push(`Matsedeln gäller vecka ${data.week} (${data.period}), inte den här veckan. En ny meny har ännu inte hämtats.`);
+  if (!sameWeek && !nextWeekPreview) notice.push(`Matsedeln gäller vecka ${data.week} (${data.period}), inte den här veckan. En ny meny har ännu inte hämtats.`);
   if (source === 'saved') notice.push('Kunde inte hämta en ny meny. En tidigare sparad matsedel visas.');
   $('menu-notice').hidden = !notice.length;
   $('menu-notice').textContent = notice.join(' ');
   $('load-status').textContent = `${source === 'saved' ? 'Sparad matsedel' : 'Matsedel'} • Uppdaterad ${data.updated || 'okänt datum'}${!navigator.onLine ? ' • Utan internet' : ''}`;
-  $('status').textContent = `${source === 'saved' ? 'Sparad meny. ' : ''}Uppdaterad ${data.updated || 'okänt datum'}${!sameWeek ? ' • OBS! Gäller en tidigare eller annan vecka.' : ''}`;
+  $('status').textContent = `${source === 'saved' ? 'Sparad meny. ' : ''}Uppdaterad ${data.updated || 'okänt datum'}${!sameWeek && !nextWeekPreview ? ' • OBS! Gäller en tidigare eller annan vecka.' : ''}`;
   const wrap = $('days');
   wrap.innerHTML = '';
   for (const day of data.days) {
