@@ -37,7 +37,10 @@ def first_course_name(meal):
     return ""
 
 def fetch():
-    today = datetime.now(SWEDEN).date(); monday = monday_of(today); sunday = monday + timedelta(days=6)
+    today = datetime.now(SWEDEN).date()
+    # På söndagar hämtas nästa skolveckas meny redan i förväg.
+    target = today + timedelta(days=1) if today.weekday() == 6 else today
+    monday = monday_of(target); sunday = monday + timedelta(days=6)
     params = urllib.parse.urlencode({"distributorId":DISTRIBUTOR_ID,"startDate":monday.isoformat(),"endDate":sunday.isoformat(),"lang":"sv"})
     url = f"{API}?{params}"
     data = get_json(url)
