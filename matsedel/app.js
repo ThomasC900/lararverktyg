@@ -28,10 +28,10 @@ function render(data, source) {
   currentSource = source;
   const today = swedishDate();
   const sameWeek = currentMonday(data.days[0].date) === currentMonday(today);
-  const tomorrow = new Date(today + 'T12:00:00Z');
-  tomorrow.setUTCDate(tomorrow.getUTCDate() + 1);
-  const sunday = new Date(today + 'T12:00:00Z').getUTCDay() === 0;
-  const nextWeekPreview = sunday && data.days[0].date === tomorrow.toISOString().slice(0, 10);
+  const nextMonday = new Date(currentMonday(today) + 'T12:00:00Z');
+  nextMonday.setUTCDate(nextMonday.getUTCDate() + 7);
+  const weekday = new Date(today + 'T12:00:00Z').getUTCDay();
+  const nextWeekPreview = [0,6].includes(weekday) && data.days[0].date === nextMonday.toISOString().slice(0, 10);
   const todaysMeal = data.days.find(d => d.date === today);
   const weekend = [0,6].includes(new Date(today + 'T12:00:00Z').getUTCDay());
   $('date-today').textContent = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Stockholm',weekday:'long',day:'numeric',month:'long'}).format(new Date());
