@@ -1,46 +1,46 @@
 {
   "school": "Ölyckeskolan",
-  "source": "https://menu.matildaplatform.com/api/menu?distributorId=6a5713fad6523cfd795c45ce&startDate=2026-12-07&endDate=2026-12-13&lang=sv",
-  "week": 50,
+  "source": "https://menu.matildaplatform.com/api/menu?distributorId=6a5713fad6523cfd795c45ce&startDate=2026-12-14&endDate=2026-12-20&lang=sv",
+  "week": 51,
   "year": 2026,
-  "period": "7 december – 11 december 2026",
-  "updated": "2026-12-13",
+  "period": "14 december – 18 december 2026",
+  "updated": "2026-12-14",
   "monthly_green": "Grönkål, rödkål & apelsin",
   "days": [
     {
-      "date": "2026-12-07",
+      "date": "2026-12-14",
       "day": "Måndag",
-      "date_label": "7 december",
-      "meal1": "Krämig kycklinglasagne",
-      "meal2": "Lasagne med baljväxtfärs"
+      "date_label": "14 december",
+      "meal1": "Ugnsgratinerad korv serveras med potatismos",
+      "meal2": "Ugnsgratinerad ärtkorv serveras med potatismos"
     },
     {
-      "date": "2026-12-08",
+      "date": "2026-12-15",
       "day": "Tisdag",
-      "date_label": "8 december",
-      "meal1": "Panerad fisk med potatis och kall sås",
-      "meal2": "Panerad filé med kokt potatis och kall sås"
+      "date_label": "15 december",
+      "meal1": "Kökets Meny",
+      "meal2": "Kökets gröna maträtt"
     },
     {
-      "date": "2026-12-09",
+      "date": "2026-12-16",
       "day": "Onsdag",
-      "date_label": "9 december",
-      "meal1": "Cowboysoppa serveras med bröd och krämiga pålägg",
-      "meal2": "Italiensk ostsoppa serveras med bröd och krämiga pålägg"
+      "date_label": "16 december",
+      "meal1": "Jultallrik",
+      "meal2": "Årets gröna jultallrik"
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-17",
       "day": "Torsdag",
-      "date_label": "10 december",
-      "meal1": "Grillbuffé",
-      "meal2": "Quornfilé med stekt potatis & bearnaisesås"
+      "date_label": "17 december",
+      "meal1": "Pytt i panna serveras med inlagda rödbetor",
+      "meal2": "Pytt i panna med inlagda rödbetor"
     },
     {
-      "date": "2026-12-11",
+      "date": "2026-12-18",
       "day": "Fredag",
-      "date_label": "11 december",
-      "meal1": "Tacobuffé",
-      "meal2": "Tacos på quornfärs"
+      "date_label": "18 december",
+      "meal1": "Carins tomatsoppa",
+      "meal2": ""
     }
   ]
 }
