@@ -1,6 +1,372 @@
 "use strict";
 
 const questionBank = {
+  match: [
+  {
+    "prompt": "Enstämmig kyrklig körsång på latin, vanligen utan instrument.",
+    "answer": "Gregoriansk sång",
+    "options": [
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Den gregorianska sången kännetecknas av en gemensam melodilinje och latinsk text."
+  },
+  {
+    "prompt": "Sångtraditionen förknippas med påven Gregorius den store.",
+    "answer": "Gregoriansk sång",
+    "options": [
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Den gregorianska sångtraditionen har fått sitt namn efter honom."
+  },
+  {
+    "prompt": "Flera toner sjungs på samma stavelse i en tidig enstämmig kyrkosång.",
+    "answer": "Gregoriansk sång",
+    "options": [
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Det kallas melism och är vanligt i gregoriansk sång."
+  },
+  {
+    "prompt": "En tidig bevarad västlig kyrkomusiktradition som spreds över Europa.",
+    "answer": "Gregoriansk sång",
+    "options": [
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Gregorianiken spreds i den västliga kyrkan under medeltiden."
+  },
+  {
+    "prompt": "Kanon och ostinato utvecklades i flerstämmig musik under 1000–1200-talen.",
+    "answer": "Medeltiden",
+    "options": [
+      "Gregoriansk sång",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Enligt genomgången är kanon och ostinato exempel på medeltida flerstämmighet."
+  },
+  {
+    "prompt": "Under denna period började stämmor sjunga samma melodi med fördröjning: kanon.",
+    "answer": "Medeltiden",
+    "options": [
+      "Gregoriansk sång",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Kanon är ett sätt att låta självständiga stämmor klinga tillsammans."
+  },
+  {
+    "prompt": "En kort upprepad melodislinga kunde ligga bakom kanonstämmorna.",
+    "answer": "Medeltiden",
+    "options": [
+      "Gregoriansk sång",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Slingan kallas ostinato och tas upp i avsnittet om medeltiden."
+  },
+  {
+    "prompt": "Enstämmighet levde kvar när flerstämmigheten utvecklades, omkring 1000–1400.",
+    "answer": "Medeltiden",
+    "options": [
+      "Gregoriansk sång",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Enstämmig och flerstämmig musik förekom parallellt under medeltiden."
+  },
+  {
+    "prompt": "Flera självständiga körstämmor vävs samman i kyrkomusiken, ofta utan instrument, omkring 1400–1600.",
+    "answer": "Renässansen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Flerstämmig körmusik var ett viktigt stildrag under renässansen."
+  },
+  {
+    "prompt": "Vid hoven kunde en långsam promenaddans följas av en livligare springdans.",
+    "answer": "Renässansen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Pavane och galliard är exempel på renässansens danspar."
+  },
+  {
+    "prompt": "Pavane och galliard är typiska exempel på hovets dansmusik.",
+    "answer": "Renässansen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "De två danserna har olika tempo och karaktär och hör till renässansen."
+  },
+  {
+    "prompt": "Kyrkans flerstämmiga mässor fick ett överjordiskt uttryck genom många sammanvävda körstämmor.",
+    "answer": "Renässansen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Detta är ett centralt stildrag i underlagets renässansavsnitt."
+  },
+  {
+    "prompt": "Terrassdynamik: musiken växlar direkt mellan starkt och svagt.",
+    "answer": "Barocken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Plötsliga växlingar i ljudstyrka är ett typiskt barockdrag."
+  },
+  {
+    "prompt": "Storslagen musik skulle uttrycka furstens makt och överhöghet.",
+    "answer": "Barocken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "I barockens hovmusik var det mäktiga uttrycket ett viktigt stilideal."
+  },
+  {
+    "prompt": "Orkesterns bas har ofta en jämn och tydlig drivande puls, som ett tuffande ånglok.",
+    "answer": "Barocken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Den drivande basen är ett vanligt kännetecken på barockmusik."
+  },
+  {
+    "prompt": "Orkesterkonserter med ofta tre satser och ibland ett framträdande soloinstrument utvecklades.",
+    "answer": "Barocken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Wienklassicismen",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Solokonserten utvecklades under barocken."
+  },
+  {
+    "prompt": "Efter barockens tyngre uttryck eftersträvades ett lättare, luftigare orkesterljud.",
+    "answer": "Wienklassicismen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Wienklassicismen innebar ofta ett lättare och tydligare musikaliskt uttryck."
+  },
+  {
+    "prompt": "Gradvisa förändringar i ljudstyrka, crescendo och diminuendo, blev viktiga i musiken efter barocken.",
+    "answer": "Wienklassicismen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Det är ett stildrag som genomgången kopplar till wienklassicismen."
+  },
+  {
+    "prompt": "Basen behövde inte längre markera pulsen hela tiden utan kunde stödja melodin på andra sätt.",
+    "answer": "Wienklassicismen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Detta beskrivs som en kontrast mellan wienklassicismen och barocken."
+  },
+  {
+    "prompt": "En epok omkring 1750–1800 med lätta och energiska stråkdrag.",
+    "answer": "Wienklassicismen",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Romantiken",
+      "1900-talet"
+    ],
+    "explanation": "Det är wienklassicismen i genomgångens tidslinje."
+  },
+  {
+    "prompt": "Kompositören vill framför allt förmedla en känsla eller stämning som oro, glädje eller vemod.",
+    "answer": "Romantiken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "1900-talet"
+    ],
+    "explanation": "Det känslomässiga uttrycket står i centrum i romantikens musik."
+  },
+  {
+    "prompt": "Chopins Regndroppspreludium gestaltar en stämning med en återkommande pianoton.",
+    "answer": "Romantiken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "1900-talet"
+    ],
+    "explanation": "Chopin är ett exempel på romantikens känslomässiga uttryck."
+  },
+  {
+    "prompt": "Hos Tjajkovskij kan en orkesterinledning skapa förväntan innan en glad vals tar vid.",
+    "answer": "Romantiken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "1900-talet"
+    ],
+    "explanation": "Romantikens musik kan skildra känslor och händelseförlopp."
+  },
+  {
+    "prompt": "Under 1800-talet användes musik för att berätta historier och förmedla starka känslor.",
+    "answer": "Romantiken",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "1900-talet"
+    ],
+    "explanation": "Romantiken förknippas med berättande och känslomässigt uttryck."
+  },
+  {
+    "prompt": "Tonsättare experimenterar med atonal musik, utan tydligt tonalt centrum.",
+    "answer": "1900-talet",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken"
+    ],
+    "explanation": "Atonalitet är ett exempel på 1900-talets musikaliska experiment."
+  },
+  {
+    "prompt": "Inspelade och elektroniskt skapade ljud kombineras med vanliga orkesterinstrument.",
+    "answer": "1900-talet",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken"
+    ],
+    "explanation": "Ny teknik gav 1900-talets tonsättare nya ljudmöjligheter."
+  },
+  {
+    "prompt": "Experiment med rytm och oväntade instrumentkombinationer utmanar äldre musikaliska ideal.",
+    "answer": "1900-talet",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken"
+    ],
+    "explanation": "Under 1900-talet prövades många nya sätt att organisera ljud och rytm."
+  },
+  {
+    "prompt": "En del tonsättare lämnar traditionell tonal musik och experimenterar med nya klanger och ljudteknik.",
+    "answer": "1900-talet",
+    "options": [
+      "Gregoriansk sång",
+      "Medeltiden",
+      "Renässansen",
+      "Barocken",
+      "Wienklassicismen",
+      "Romantiken"
+    ],
+    "explanation": "1900-talet präglas bland annat av sådana experiment."
+  }
+],
   facts: [
     {"prompt":"Vad betyder enstämmig sång?","answer":"Alla följer samma melodi","options":["Alla sjunger varsin egen melodi","Kören sjunger alltid i två stämmor","En kör härmar en annan med fördröjning"],"explanation":"Flera personer kan sjunga enstämmigt tillsammans genom att följa en och samma melodi."},
     {"prompt":"På vilket språk är gregoriansk sång vanligen skriven?","answer":"Latin","options":["Franska","Italienska","Tyska"],"explanation":"Latin användes i den västliga kyrkans liturgi."},
@@ -54,6 +420,7 @@ let correct;
 let streak;
 let bestStreak;
 let answered;
+let matchLength = 15;
 
 function shuffle(values) {
   const shuffled = [...values];
@@ -112,6 +479,7 @@ function renderQuestion() {
   const question = questions[index];
   const title = byId("question-title");
   title.textContent = question.prompt;
+  if (byId("match-instruction")) byId("match-instruction").hidden = mode !== "match";
   byId("listen-box").hidden = !question.video;
   if (question.video) {
     const parameters = new URLSearchParams({ v: question.video, t: question.start + "s" });
@@ -124,7 +492,9 @@ function renderQuestion() {
   feedback.className = "feedback";
   next.hidden = true;
   choices.replaceChildren();
-  shuffle([question.answer, ...question.options]).forEach(option => {
+  const alternatives = mode === "match" ? ["Gregoriansk sång","Medeltiden","Renässansen","Barocken","Wienklassicismen","Romantiken","1900-talet"] : shuffle([question.answer, ...question.options]);
+  choices.classList.toggle("epoch-choices", mode === "match");
+  alternatives.forEach(option => {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "choice";
@@ -163,7 +533,14 @@ function checkAnswer(question, selectedButton, option) {
 
 function startRound(selectedMode) {
   mode = selectedMode;
-  questions = shuffle(questionBank[mode]);
+  if (mode === "match") {
+    matchLength = Number(byId("match-length").value);
+    const first = [...new Set(questionBank.match.map(q => q.answer))].map(epoch => shuffle(questionBank.match.filter(q => q.answer === epoch))[0]);
+    const remaining = shuffle(questionBank.match.filter(q => !first.includes(q)));
+    questions = shuffle([...first, ...remaining.slice(0, matchLength - first.length)]);
+  } else {
+    questions = shuffle(questionBank[mode]);
+  }
   index = 0;
   correct = 0;
   streak = 0;
@@ -208,6 +585,11 @@ byId("train-bottom").hidden = false;
 byId("train-bottom").addEventListener("click", () => showSection(true));
 studyButton.addEventListener("click", () => showSection(false));
 quizButton.addEventListener("click", () => showSection(true));
+byId("start-match")?.addEventListener("click", () => startRound("match"));
+byId("cancel-round")?.addEventListener("click", () => {
+  stopVideo(); round.hidden = true; result.hidden = true; setup.hidden = false;
+  (byId("start-match") || byId("start-facts")).focus();
+});
 byId("start-facts").addEventListener("click", () => startRound("facts"));
 byId("start-listening").addEventListener("click", () => startRound("listening"));
 next.addEventListener("click", advance);
@@ -215,5 +597,5 @@ byId("restart").addEventListener("click", () => startRound(mode));
 byId("change-mode").addEventListener("click", () => {
   result.hidden = true;
   setup.hidden = false;
-  byId("start-facts").focus();
+  (byId("start-match") || byId("start-facts")).focus();
 });
