@@ -51,3 +51,10 @@ button, .media-actions a { min-height: 44px; }
   .choices { grid-template-columns: 1fr; }
   #progress { margin-left: 0; }
 }
+
+.match-setup { padding: 1rem; margin: 1rem 0 1.4rem; border: 1px solid var(--lv-border); border-left: 4px solid var(--lv-gold); border-radius: 10px; background: var(--lv-bg); }
+.match-setup select { font: inherit; min-height: 44px; padding: .5rem; border: 1px solid var(--lv-border); border-radius: 7px; color: var(--lv-blue); background: white; }
+.other-training { margin-top: 1rem !important; }
+#match-instruction { color: var(--lv-blue); font-weight: 700; }
+.epoch-choices .choice { text-align: center; }
+#question > .media-actions { margin-top: 1rem; }
