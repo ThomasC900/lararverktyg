@@ -3,21 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Åk 9 Stilhistoria | Thomas Lärverktyg</title>
+  <title>Stilhistoria – Musik (åk 9) | Thomas Lärverktyg</title>
   <meta name="description" content="Upptäck musikens epoker från gregoriansk sång till 1900-talets experiment. Lyssna på musikexempel och träna på stildrag i årskurs 9.">
   <link rel="canonical" href="https://thomasc900.github.io/lararverktyg/musik-stilhistoria-ak-9/">
   <link rel="icon" href="../favicon.png" type="image/png">
   <link rel="stylesheet" href="../assets/lararverktyg.css">
-  <link rel="stylesheet" href="stilhistoria.css">
+  <link rel="stylesheet" href="stilhistoria.css?v=2">
   <script async data-goatcounter="https://lararverktyg.goatcounter.com/count" src="https://gc.zgo.at/count.js"></script>
-  <script defer src="quiz.js"></script>
+  <script defer src="quiz.js?v=2"></script>
 </head>
 <body class="lv-page">
 <header class="lv-header">
   <div class="lv-header-inner">
-    <a class="lv-back" href="../#musik">← Tillbaka till lärverktyg</a>
+    <a class="lv-back" href="../#ovrigt">← Tillbaka till lärverktyg</a>
     <div class="lv-title-block">
-      <h1 class="lv-title">Åk 9 Stilhistoria</h1>
+      <h1 class="lv-title">Stilhistoria – Musik (åk 9)</h1>
       <p class="lv-subtitle">Musikens epoker och stildrag</p>
     </div>
     <a class="lv-header-logo" href="../" aria-label="Thomas Lärverktyg – startsidan"><img src="../assets/lararverktyg-logo.svg" alt="Thomas Lärverktyg"></a>
@@ -223,7 +223,18 @@
     <div class="panel">
       <h2 id="quiz-title" tabindex="-1">Träna på stilhistoria</h2>
       <div id="quiz-setup">
-        <p>Välj en omgång. Du får fyra svarsalternativ och en förklaring efter varje fråga.</p>
+        <p>Para ihop ett stildrag, ett begrepp eller en beskrivning med rätt epok. Du får återkoppling efter varje svar.</p>
+        <div class="match-setup">
+          <h3>Para ihop fakta och epok</h3>
+          <p>Välj hur många fakta du vill träna på. Alla sju epoker finns med och frågorna blandas för varje omgång.</p>
+          <div class="media-actions">
+            <label for="match-length">Antal frågor</label>
+            <select id="match-length"><option value="10">10</option><option value="15" selected>15</option><option value="20">20</option><option value="28">Alla (28)</option></select>
+            <button type="button" class="lv-btn-primary" id="start-match">Starta epokmatchning</button>
+          </div>
+        </div>
+        <h3 class="other-training">Annan träning</h3>
+        <p>Fyra svarsalternativ per fråga.</p>
         <div class="media-actions">
           <button type="button" class="lv-btn-primary" id="start-facts">Stildrag och begrepp</button>
           <button type="button" class="lv-btn-primary" id="start-listening">Lyssningsfrågor</button>
@@ -238,6 +249,7 @@
         <span id="progress"></span>
       </div>
       <div class="panel" id="question">
+        <p id="match-instruction" hidden>Vilken epok passar bäst till det här stildraget?</p>
         <h3 id="question-title" tabindex="-1"></h3>
         <div id="listen-box" hidden>
           <p>Lyssna på exemplet och välj det svar som passar det du hör.</p>
@@ -249,7 +261,7 @@
         </div>
         <div class="choices" id="choices" role="group" aria-labelledby="question-title"></div>
         <p id="feedback" class="feedback" role="status"></p>
-        <button type="button" class="lv-btn-next" id="next" hidden>Nästa fråga</button>
+        <div class="media-actions"><button type="button" class="lv-btn-next" id="next" hidden>Nästa fråga</button><button type="button" class="lv-btn-secondary" id="cancel-round">Avsluta omgång</button></div>
       </div>
     </div>
 
