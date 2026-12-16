@@ -172,26 +172,52 @@
       font-size: 1.6rem;
     }
 
-    .history-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 10px;
-    }
-
-    .history-item {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 8px;
+    .history-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
       text-align: center;
-      font-size: 1.15rem;
-      font-weight: 900;
-      white-space: nowrap;
+      font-size: clamp(0.85rem, 3.2vw, 2rem);
+      font-variant-numeric: tabular-nums;
     }
 
-    .empty {
-      color: var(--muted);
-      font-size: 1.1rem;
+    .history-table th,
+    .history-table td {
+      border: 1px solid #9aafbf;
+      padding: 0.3em 0;
+      line-height: 1.25;
+      color: #172033;
+    }
+
+    .history-table th {
+      background: #bce3f2;
+      font-weight: 700;
+    }
+
+    .history-table th.corner {
+      background: #fff;
+    }
+
+    .history-table td {
+      background: #fff;
+      font-weight: 500;
+    }
+
+    .history-table td.square {
+      background: #fbe4d6;
+    }
+
+    .history-table td.drawn {
+      background: #86efac;
+      color: #14532d;
+      font-weight: 800;
+      box-shadow: inset 0 0 0 2px #16a34a;
+    }
+
+    @media (max-width: 500px) {
+      .history-panel { padding: 10px; }
+      .history-header { flex-wrap: wrap; gap: 6px; }
+      .history-header h2 { font-size: 1.25rem; }
     }
 
     .finished {
@@ -309,12 +335,19 @@
         border: 0;
       }
 
-      .history-grid {
-        grid-template-columns: repeat(4, 1fr);
+      body.projector .history-panel {
+        display: block !important;
       }
 
-      .history-item {
+      .history-table {
         font-size: 15pt;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+        break-inside: avoid;
+      }
+
+      .history-table td.drawn {
+        border: 2px solid #15803d;
       }
     }
   </style>
@@ -334,7 +367,7 @@
         <button class="primary" id="drawButton">Slumpa multiplikation</button>
         <button class="secondary" id="projectorButton">Projektorläge</button>
         <button class="secondary" id="historyButton">Visa slumpade</button>
-        <button class="secondary" id="printButton">Skriv ut lista</button>
+        <button class="secondary" id="printButton">Skriv ut tabell</button>
         <button class="danger" id="resetButton">Starta om</button>
       </div>
 
@@ -349,9 +382,7 @@
         <div class="status" id="historyStatus">0 av 100</div>
       </div>
 
-      <div id="historyList" class="history-grid">
-        <div class="empty">Inga multiplikationer har slumpats ännu.</div>
-      </div>
+      <table id="historyList" class="history-table" aria-label="Multiplikationstabell 1 till 10. Slumpade multiplikationer markeras grönt."></table>
     </section>
   </div>
 
@@ -386,13 +417,6 @@
       );
     }
 
-    function sortMultiplications(list) {
-      return [...list].sort((x, y) => {
-        if (x.a !== y.a) return x.a - y.a;
-        return x.b - y.b;
-      });
-    }
-
     function updateStatus() {
       statusEl.textContent =
         `${drawn.length} av ${allMultiplications.length} multiplikationer har slumpats.`;
@@ -409,22 +433,22 @@
     }
 
     function renderHistory() {
-      historyList.innerHTML = "";
-
-      if (drawn.length === 0) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "Inga multiplikationer har slumpats ännu.";
-        historyList.appendChild(empty);
-        return;
+      const drawnKeys = new Set(drawn.map(item => `${item.a},${item.b}`));
+      let table = '<thead><tr><th class="corner" scope="col">×</th>';
+      for (let b = 1; b <= 10; b++) {
+        table += `<th scope="col">${b}</th>`;
       }
-
-      sortMultiplications(drawn).forEach(item => {
-        const div = document.createElement("div");
-        div.className = "history-item";
-        div.textContent = `${item.a} × ${item.b} = ${item.a * item.b}`;
-        historyList.appendChild(div);
-      });
+      table += '</tr></thead><tbody>';
+      for (let a = 1; a <= 10; a++) {
+        table += `<tr><th scope="row">${a}</th>`;
+        for (let b = 1; b <= 10; b++) {
+          const isDrawn = drawnKeys.has(`${a},${b}`);
+          const classes = [a === b ? "square" : "", isDrawn ? "drawn" : ""].filter(Boolean).join(" ");
+          table += `<td class="${classes}" aria-label="${a} gånger ${b} är ${a * b}, ${isDrawn ? "slumpad" : "inte slumpad"}">${a * b}</td>`;
+        }
+        table += '</tr>';
+      }
+      historyList.innerHTML = table + '</tbody>';
     }
 
     function toggleProjectorMode() {
@@ -504,7 +528,11 @@
     });
 
     printButton.addEventListener("click", () => {
+      if (document.body.classList.contains("projector")) {
+        toggleProjectorMode();
+      }
       historyPanel.classList.add("show");
+      historyButton.textContent = "Dölj slumpade";
       renderHistory();
       window.print();
     });
